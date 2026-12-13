@@ -124,6 +124,7 @@ main{position:relative;z-index:1}
 .hs-head .r{text-align:right;font:400 16px var(--m);color:var(--mute)}
 #prog{height:8px;background:#1a2440;border:2px solid var(--line);margin:8px 0 8px auto;width:min(240px,40vw)}
 #prog i{display:block;height:100%;width:0;background:var(--acc)}
+.hint-mobile{display:none}
 .hs{position:relative;display:flex;gap:5vw;padding:160px 6vw 30px;width:max-content;height:100%;align-items:center;will-change:transform}
 .proj{flex:none;width:min(1000px,86vw);display:grid;grid-template-columns:.85fr 1.5fr;gap:34px;align-items:center}
 .no{font:10px var(--px);color:var(--acc)}
@@ -212,20 +213,22 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
 
 @media(max-width:800px){
  #hero{padding-top:90px}
- .laptop{width:92vw}.lid{aspect-ratio:3/4;padding:7px}.track{padding:44px 14px 110px}
+ .hint-desktop{display:none}.hint-mobile{display:block;color:var(--acc);font:400 16px var(--m)}
+ .laptop{width:min(94vw,520px)}.lid{aspect-ratio:auto;height:min(68vh,600px);padding:7px}.track{padding:44px 14px 110px}
  .about{grid-template-columns:1fr}.about figure{max-width:140px}
  .bar{padding-left:12px}.bar a:not(.logo){padding:5px 8px;font-size:.78rem}.logo{margin-right:4px;font-size:9px}.bar a.hide-m{display:none}
  .c-grid{grid-template-columns:1fr}.c-list li{grid-template-columns:70px 1fr auto}
  .menu{grid-template-columns:1fr}.bubble{font-size:7px;max-width:44%;left:6%;padding:7px 8px}#dtext{font-size:21px}
 }
 .hs-native #work{height:auto;overflow:visible;padding:90px 0 20px}
-.hs-native .hs-head{position:static;padding:0 6vw;margin-bottom:20px}
-.hs-native .hs{width:auto;height:auto;padding:10px 6vw 30px;overflow-x:auto;scroll-snap-type:x mandatory}
-.hs-native .proj{width:88vw;grid-template-columns:1fr;scroll-snap-align:center}
+.hs-native .hs-head{position:static;padding:0 6vw;margin-bottom:20px;flex-direction:column;align-items:flex-start}
+.hs-native .hs-head .r{text-align:left}
+.hs-native .hs{width:auto;height:auto;padding:10px 6vw 30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.hs-native .proj{width:82vw;grid-template-columns:1fr;scroll-snap-align:center}
 .hs-native #prog{display:none}
 .static #stage{height:auto;padding:90px 0 30px}.static .st-title{position:static;margin-bottom:20px}
 .static .laptop{position:relative;left:auto;top:auto;margin:20px auto 0;transform:none!important}
-.static .lid{transform:none!important}.static .screen{height:78vh;overflow-y:auto}.static .rv{opacity:1!important;transform:none!important}
+.static .lid{transform:none!important}.static .screen{height:100%;overflow-y:auto}.static .rv{opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.avail i,.ps i,.cf{animation:none}}
 </style>
 </head>
@@ -254,7 +257,7 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
     <div class="tbody" id="tbody"><div id="tout"></div><label class="pr">$<input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal. Type help to see commands."></label></div>
   </div>
   <div class="chips" id="chips" aria-label="Try a command"></div>
-  <div class="cta"><a class="btn" href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener">Resume</a><a class="btn ghost" href="https://github.com/lavanyakarna" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/cdn-cgi/l/email-protection#9af6fbecfbf4e3fbf1fbe8f4dafdf7fbf3f6b4f9f5f7">Email</a></div>
+  <div class="cta"><a class="btn" href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener">Resume</a><a class="btn ghost" href="https://github.com/lavanyakarna" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/cdn-cgi/l/email-protection#7e121f081f10071f151f0c103e19131f1712501d1113">Email</a></div>
   <p class="hint">type <b>help</b> to explore, or tap a command above</p>
 </section>
 
@@ -313,7 +316,7 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
 </section>
 
 <section id="work">
-  <div class="hs-head"><h2>Things I've <em>built</em></h2><div class="r"><span id="cnt">01 / 07</span><div id="prog"><i></i></div><span>live sites start on their own, hover one and click to use it</span></div></div>
+  <div class="hs-head"><h2>Things I've <em>built</em></h2><div class="r"><span id="cnt">01 / 07</span><div id="prog"><i></i></div><span class="hint-desktop">live sites start on their own, hover one and click to use it</span><span class="hint-mobile">Swipe sideways to see the next project →</span></div></div>
   <div class="hs" id="hs"></div>
 </section>
 
@@ -341,9 +344,9 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
     <div>
       <h2>Let's build something <em>together.</em></h2>
       <p class="lead">Questions about a project, how something works, or an opportunity? I'm happy to talk it through.</p>
-      <a class="avail" href="/cdn-cgi/l/email-protection#563a372037382f373d37243816313b373f3a7835393b"><i></i>Available immediately, open to relocation</a>
+      <a class="avail" href="/cdn-cgi/l/email-protection#88e4e9fee9e6f1e9e3e9fae6c8efe5e9e1e4a6ebe7e5"><i></i>Available immediately, open to relocation</a>
       <ul class="c-list">
-        <li><span>Email</span><a href="/cdn-cgi/l/email-protection#65090413040b1c040e04170b250208040c094b060a08"><span class="__cf_email__" data-cfemail="4e222f382f20372f252f3c200e29232f2722602d2123">[email&#160;protected]</span></a><button type="button" class="copy" data-copy="lavanyakarn@gmail.com">copy</button></li>
+        <li><span>Email</span><a href="/cdn-cgi/l/email-protection#0965687f6867706862687b67496e64686065276a6664"><span class="__cf_email__" data-cfemail="7c101d0a1d12051d171d0e123c1b111d1510521f1311">[email&#160;protected]</span></a><button type="button" class="copy" data-copy="lavanyakarn@gmail.com">copy</button></li>
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">linkedin.com/in/lavanya-karna-6a06a1274</a><span></span></li>
         <li><span>GitHub</span><a href="https://github.com/lavanyakarna" target="_blank" rel="noopener">github.com/lavanyakarna</a><span></span></li>
       </ul>
@@ -364,14 +367,14 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
   <h2>Ready to <em>team up?</em></h2>
   <div class="scene">
     <canvas id="room" width="192" height="108" role="img" aria-label="Pixel art of Lavanya at a desk with her laptop at night, an email arriving on screen"></canvas>
-    <a class="lp" href="/cdn-cgi/l/email-protection#127e7364737c6b737973607c52757f737b7e3c717d7f" aria-label="Open a new email to Lavanya"></a>
+    <a class="lp" href="/cdn-cgi/l/email-protection#0d616c7b6c63746c666c7f634d6a606c6461236e6260" aria-label="Open a new email to Lavanya"></a>
     <div class="bubble">Got a role or a project in mind?</div>
   </div>
   <div class="dlg" id="dlg">
     <span class="who">LAVANYA</span>
     <p id="dtext"></p>
     <nav class="menu" id="menu" aria-label="Contact options">
-      <a href="/cdn-cgi/l/email-protection#6804091e0906110903091a06280f05090104460b0705"><i>▶</i>Send me an email</a>
+      <a href="/cdn-cgi/l/email-protection#ea868b9c8b84938b818b9884aa8d878b8386c4898587"><i>▶</i>Send me an email</a>
       <a href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener"><i>▶</i>Connect on LinkedIn</a>
       <a href="https://github.com/lavanyakarna" target="_blank" rel="noopener"><i>▶</i>Browse my GitHub</a>
       <a href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener"><i>▶</i>Open my resume</a>
@@ -389,7 +392,7 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
 <script>
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=matchMedia('(max-width:800px)').matches;
-const animate=!reduce&&window.gsap&&window.ScrollTrigger&&window.Lenis;
+const animate=!reduce&&!mobile&&window.gsap&&window.ScrollTrigger&&window.Lenis;
 if(!animate)document.body.classList.add('static');
 if(!animate||mobile)document.documentElement.classList.add('hs-native');
 let lenis=null,hsY=()=>0,laptopY=()=>0;
@@ -420,6 +423,26 @@ const host=u=>u.replace(/^https:\/\/|\/$/g,'');
 $('#hs').innerHTML=PROJECTS.map((p,i)=>`<article class="proj" style="--c1:${p.c1}" data-url="${p.live}"><div class="info"><span class="no">LV 0${i+1}</span><h3>${p.t}</h3><p>${p.d}</p>${p.s?`<p class="mt">${p.s}</p>`:''}${p.n?`<p class="nm">${p.n}</p>`:''}${p.note?`<p class="mt">${p.note}</p>`:''}<div class="acts"><button type="button" class="btn ghost project-details" data-project="${i}">About this project</button>${p.live?`<a class="btn" href="${p.live}" target="_blank" rel="noopener">Open live</a>`:''}<a class="btn ghost" href="${p.code}" target="_blank" rel="noopener">Code</a></div></div><div class="frame"><div class="chrome">${p.live?`<span class="dots"><button class="dot" type="button" data-a="stop" title="Stop the live preview" aria-label="Stop the live preview"></button><button class="dot y" type="button" data-a="reload" title="Reload the preview" aria-label="Reload the preview"></button><button class="dot g" type="button" data-a="open" title="Open in a new tab" aria-label="Open in a new tab"></button></span><a class="url" href="${p.live}" target="_blank" rel="noopener">${host(p.live)}</a>`:`<a class="url" href="${p.code}" target="_blank" rel="noopener">${host(p.code)}</a>`}</div><div class="view"><canvas class="sc"></canvas>${p.live?'<div class="hit"><span>click to use it live</span></div>':`<a class="pill" href="${p.code}" target="_blank" rel="noopener">view the code ↗</a>`}</div></div></article>`).join('');
 $('#cnt').textContent='01 / 0'+N;
 const projs=$$('.proj');
+
+/* Native mobile project rail: keep the count and progress in sync while swiping. */
+if(document.documentElement.classList.contains('hs-native')){
+  const rail=$('#hs');
+  function updateNativeProjectProgress(){
+    const center=rail.scrollLeft+rail.clientWidth/2;
+    let active=0,best=Infinity;
+    projs.forEach((project,i)=>{
+      const projectCenter=project.offsetLeft+project.offsetWidth/2;
+      const distance=Math.abs(projectCenter-center);
+      if(distance<best){best=distance;active=i}
+    });
+    $('#cnt').textContent=String(active+1).padStart(2,'0')+' / 0'+N;
+    const max=rail.scrollWidth-rail.clientWidth;
+    $('#prog i').style.width=(max>0?rail.scrollLeft/max*100:0)+'%';
+  }
+  rail.addEventListener('scroll',updateNativeProjectProgress,{passive:true});
+  addEventListener('resize',updateNativeProjectProgress);
+  requestAnimationFrame(updateNativeProjectProgress);
+}
 
 /* project details button */
 const projectDialog=$('#projectDialog');
@@ -721,5 +744,5 @@ $('#contactForm').addEventListener('submit',async e=>{e.preventDefault();const f
   if(!r.ok)throw 0;f.reset();s.textContent="Sent. Thank you, I'll reply by email."}catch{s.textContent='Could not send. Please email lavanyakarn@gmail.com directly.'}});
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)})}));
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69328dfefb9fdd4',t:'MTc5NzE0NTkzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69328dfefb9fdd4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6938bd77fb5c739',t:'MTc5NzE0OTk5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6938bd77fb5c739',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
