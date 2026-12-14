@@ -368,13 +368,13 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
         <li><span>GitHub</span><a href="https://github.com/lavanyakarna" target="_blank" rel="noopener">github.com/lavanyakarna</a><span></span></li>
       </ul>
     </div>
-    <form class="win" id="contactForm"><div class="wb"><span>▣ new-message</span></div><div class="wc">
+<form class="win" id="contactForm" action="https://formspree.io/f/mnpvvngg" method="POST"><div class="wb"><span>▣ new-message</span></div><div class="wc">
       <input type="text" name="name" placeholder="Your name" required>
       <input type="email" name="email" placeholder="Your email" required>
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <textarea name="message" placeholder="Your message" rows="6" required></textarea>
-      <button type="submit" class="btn">Send with Gmail</button>
-      <small id="formStatus">Opens a pre-filled Gmail draft. Review it and press Send.</small>
+      <button type="submit" class="btn">Send message</button>
+      <small id="formStatus">Your message will be sent to my inbox.</small>
     </div></form>
   </div>
 </section>
@@ -780,18 +780,26 @@ $$('[data-email-action="compose"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   openGmailDraft(a.dataset.subject||'Portfolio message',a.dataset.body||'Hi Lavanya,\n\n');
 }));
-$('#contactForm').addEventListener('submit',e=>{
+$('#contactForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const f=e.currentTarget,name=f.elements.name.value.trim(),reply=f.elements.email.value.trim(),message=f.elements.message.value.trim();
-  const subject=`Portfolio message from ${name}`;
-  const body=`Name: ${name}\nReply email: ${reply}\n\n${message}`;
-  openGmailDraft(subject,body);
-  $('#formStatus').textContent='Gmail draft opened in a new tab. Review the details and press Send.';
+  const f=e.currentTarget,status=$('#formStatus'),button=$('button[type="submit"]',f),originalText=button.textContent;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+  button.disabled=true;button.textContent='Sending…';status.textContent='Sending your message…';
+  try{
+    const response=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:controller.signal});
+    let data={};try{data=await response.json()}catch{}
+    if(!response.ok)throw new Error(data.errors?.map(item=>item.message).join(' ')||`Request failed (${response.status}).`);
+    f.reset();status.textContent='Message sent—thank you! I will reply by email.';
+  }catch(error){
+    status.textContent=error.name==='AbortError'?'This is taking too long. Please try again, or use the Email link.':'Could not send: '+(error.message||'network error')+' Please try again or use the Email link.';
+  }finally{
+    clearTimeout(timeout);button.disabled=false;button.textContent=originalText;
+  }
 });
 $$('[data-copy-email]').forEach(b=>b.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(EMAIL_TO);b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)}
   catch{b.textContent='copy blocked';setTimeout(()=>b.textContent='copy',1800)}
 }));
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d582cf8db3ba9',t:'MTc5NzI1MjczMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d582cf8db3ba9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d691b9a3a4fec',t:'MTc5NzI1MzQyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d691b9a3a4fec',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
