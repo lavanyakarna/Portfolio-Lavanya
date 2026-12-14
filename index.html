@@ -94,6 +94,7 @@ main{position:relative;z-index:1}
 .mb b{color:var(--acc);font-weight:400}.mb span:last-child{margin-left:auto}
 .mb button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:0}
 .mb button:hover{color:var(--acc)}
+.mb .mobile-education{display:none}
 .dock{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px;padding:6px 10px;background:rgba(26,36,64,.9);border:2px solid var(--line)}
 .dock button{position:relative;width:38px;height:38px;border:2px solid var(--line);background:#222c4a;font-size:18px;cursor:pointer;transition:transform .2s}
 .dock button:hover,.dock button.on{transform:translateY(-6px);border-color:var(--acc)}
@@ -221,8 +222,11 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
  #hero{padding-top:90px}
  .hint-desktop{display:none}.hint-mobile{display:block;color:var(--acc);font:400 16px var(--m)}
  .laptop{width:min(94vw,520px)}.lid{aspect-ratio:auto;height:min(68vh,600px);padding:7px}.track{padding:60px 14px 24px}
- .mb{gap:8px;padding:0 9px;font-size:14px}
- .dock{position:relative;left:auto;bottom:auto;transform:none;margin:14px auto 12px;width:max-content}
+ .mb{position:sticky;top:0;gap:5px;padding:0 8px;font-size:13px}
+ .mb .mobile-education{display:inline}
+ .track{padding:24px 14px 24px}
+ .dock{display:none}
+ .bar{position:absolute;top:10px}
  .about{grid-template-columns:1fr}.about figure{max-width:140px}
  .bar{padding-left:12px}.bar a:not(.logo){padding:5px 8px;font-size:.78rem}.logo{margin-right:4px;font-size:9px}.bar a.hide-m{display:none}
  .c-grid{grid-template-columns:1fr}.c-list li{grid-template-columns:70px 1fr auto}
@@ -270,7 +274,7 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
     <div class="tbody" id="tbody"><div id="tout"></div><label class="pr">$<input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal. Type help to see commands."></label></div>
   </div>
   <div class="chips" id="chips" aria-label="Try a command"></div>
-  <div class="cta"><a class="btn" href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener">Resume</a><a class="btn ghost" href="https://github.com/lavanyakarna" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="/cdn-cgi/l/email-protection#9ff3fee9fef1e6fef4feedf1dff8f2fef6f3b1fcf0f2">Email</a></div>
+  <div class="cta"><a class="btn" href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener">Resume</a><a class="btn ghost" href="https://github.com/lavanyakarna" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1" data-email-action="compose">Email</a></div>
   <p class="hint">type <b>help</b> to explore, or tap a command above</p>
 </section>
 
@@ -278,7 +282,7 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
   <div class="st-title"><h2>Everything about me <em>lives in here</em></h2><span class="hand">keep scrolling, the laptop opens</span></div>
   <div class="laptop" id="laptop">
     <div class="lid" id="lid"><div class="screen" id="screen">
-      <div class="mb"><b>lavanya.os</b><button type="button" data-w="0">About</button><button type="button" data-w="1">Stack</button><button type="button" data-w="2">Experience</button><span id="clock">--:--</span></div>
+      <div class="mb"><b>lavanya.os</b><button type="button" data-w="0">About</button><button type="button" data-w="1">Stack</button><button type="button" data-w="2">Experience</button><button type="button" class="mobile-education" data-w="3">Education</button><span id="clock">--:--</span></div>
       <div class="track" id="track">
 
         <section class="win rv"><div class="wb"><span>▣ intro.md</span></div><div class="wc about">
@@ -357,9 +361,9 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
     <div>
       <h2>Let's build something <em>together.</em></h2>
       <p class="lead">Questions about a project, how something works, or an opportunity? I'm happy to talk it through.</p>
-      <a class="avail" href="/cdn-cgi/l/email-protection#a2cec3d4c3ccdbc3c9c3d0cce2c5cfc3cbce8cc1cdcf"><i></i>Available immediately, open to relocation</a>
+      <a class="avail" href="https://mail.google.com/mail/?view=cm&amp;fs=1" data-email-action="compose"><i></i>Available immediately, open to relocation</a>
       <ul class="c-list">
-        <li><span>Email</span><a href="/cdn-cgi/l/email-protection#bcd0ddcaddd2c5ddd7ddced2fcdbd1ddd5d092dfd3d1"><span class="__cf_email__" data-cfemail="2e424f584f40574f454f5c406e49434f4742004d4143">[email&#160;protected]</span></a><button type="button" class="copy" data-copy="lavanyakarn@gmail.com">copy</button></li>
+        <li><span>Email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1" data-email-action="compose">lavanyakarn [at] gmail.com</a><button type="button" class="copy" data-copy-email>copy</button></li>
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener">linkedin.com/in/lavanya-karna-6a06a1274</a><span></span></li>
         <li><span>GitHub</span><a href="https://github.com/lavanyakarna" target="_blank" rel="noopener">github.com/lavanyakarna</a><span></span></li>
       </ul>
@@ -369,8 +373,8 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
       <input type="email" name="email" placeholder="Your email" required>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <textarea name="message" placeholder="Your message" rows="6" required></textarea>
-      <button type="submit" class="btn">Send message</button>
-      <small id="formStatus">Sends straight to my inbox, no email app needed.</small>
+      <button type="submit" class="btn">Send with Gmail</button>
+      <small id="formStatus">Opens a pre-filled Gmail draft. Review it and press Send.</small>
     </div></form>
   </div>
 </section>
@@ -380,14 +384,14 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
   <h2>Ready to <em>team up?</em></h2>
   <div class="scene">
     <canvas id="room" width="192" height="108" role="img" aria-label="Pixel art of Lavanya at a desk with her laptop at night, an email arriving on screen"></canvas>
-    <a class="lp" href="/cdn-cgi/l/email-protection#a9c5c8dfc8c7d0c8c2c8dbc7e9cec4c8c0c587cac6c4" aria-label="Open a new email to Lavanya"></a>
+    <a class="lp" href="https://mail.google.com/mail/?view=cm&amp;fs=1" data-email-action="compose" aria-label="Open a new Gmail draft to Lavanya"></a>
     <div class="bubble">Got a role or a project in mind?</div>
   </div>
   <div class="dlg" id="dlg">
     <span class="who">LAVANYA</span>
     <p id="dtext"></p>
     <nav class="menu" id="menu" aria-label="Contact options">
-      <a href="/cdn-cgi/l/email-protection#f19d9087909f88909a90839fb1969c90989ddf929e9c"><i>▶</i>Send me an email</a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1" data-email-action="compose"><i>▶</i>Send me an email</a>
       <a href="https://www.linkedin.com/in/lavanya-karna-6a06a1274" target="_blank" rel="noopener"><i>▶</i>Connect on LinkedIn</a>
       <a href="https://github.com/lavanyakarna" target="_blank" rel="noopener"><i>▶</i>Browse my GitHub</a>
       <a href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener"><i>▶</i>Open my resume</a>
@@ -399,11 +403,14 @@ footer a{text-decoration:none;margin-left:16px}footer a:hover{color:var(--acc)}
 <footer><span>© 2026 Lavanya Karna. Thanks for playing.</span><span><a href="assets/Lavanya_Karna_CV.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/lavanyakarna" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></span></footer>
 </main>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const EMAIL_TO=['lavanyakarn','gmail.com'].join('@');
+function gmailDraftUrl(subject='',body=''){const u=new URL('https://mail.google.com/mail/');u.searchParams.set('view','cm');u.searchParams.set('fs','1');u.searchParams.set('to',EMAIL_TO);if(subject)u.searchParams.set('su',subject);if(body)u.searchParams.set('body',body);return u.toString()}
+function openGmailDraft(subject='Portfolio message',body=''){window.open(gmailDraftUrl(subject,body),'_blank','noopener')}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=matchMedia('(max-width:800px)').matches;
 const animate=!reduce&&!mobile&&window.gsap&&window.ScrollTrigger&&window.Lenis;
 if(!animate)document.body.classList.add('static');
@@ -639,9 +646,9 @@ const CMD={
  resume:()=>{say('opening resume...');open('assets/Lavanya_Karna_CV.pdf','_blank')},
  github:()=>{say('opening github...');open('https://github.com/lavanyakarna','_blank')},
  linkedin:()=>{say('opening linkedin...');open('https://www.linkedin.com/in/lavanya-karna-6a06a1274','_blank')},
- email:()=>{navigator.clipboard&&navigator.clipboard.writeText('lavanyakarn@gmail.com');say('lavanyakarn@gmail.com (copied to clipboard)')},
+ email:()=>{navigator.clipboard&&navigator.clipboard.writeText(EMAIL_TO);say(EMAIL_TO+' (copied to clipboard)')},
  clear:()=>{out.innerHTML=''},
- sudo:a=>say(/hire/.test(a)?'permission denied. but you can always email me: lavanyakarn@gmail.com':'nice try.')
+ sudo:a=>say(/hire/.test(a)?'permission denied. but you can always email me: '+EMAIL_TO:'nice try.')
 };
 const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
 function exec(v){const[c,...r]=v.trim().split(/\s+/);if(!c)return;const f=CMD[c.toLowerCase()];
@@ -769,10 +776,22 @@ if(animate){
 if(!animate)$$('#menu a[href^="#"],.bar a[href^="#"],#hero a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
 
 /* ---------- contact + copy ---------- */
-$('#contactForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=$('#formStatus');s.textContent='Sending...';
-  try{const r=await fetch('https://formsubmit.co/ajax/lavanyakarn@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-  if(!r.ok)throw 0;f.reset();s.textContent="Sent. Thank you, I'll reply by email."}catch{s.textContent='Could not send. Please email lavanyakarn@gmail.com directly.'}});
-$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)})}));
+$$('[data-email-action="compose"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  openGmailDraft(a.dataset.subject||'Portfolio message',a.dataset.body||'Hi Lavanya,\n\n');
+}));
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.currentTarget,name=f.elements.name.value.trim(),reply=f.elements.email.value.trim(),message=f.elements.message.value.trim();
+  const subject=`Portfolio message from ${name}`;
+  const body=`Name: ${name}\nReply email: ${reply}\n\n${message}`;
+  openGmailDraft(subject,body);
+  $('#formStatus').textContent='Gmail draft opened in a new tab. Review the details and press Send.';
+});
+$$('[data-copy-email]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(EMAIL_TO);b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)}
+  catch{b.textContent='copy blocked';setTimeout(()=>b.textContent='copy',1800)}
+}));
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a693b3ad6d974733',t:'MTc5NzE1MTYyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a693b3ad6d974733',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d582cf8db3ba9',t:'MTc5NzI1MjczMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d582cf8db3ba9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
